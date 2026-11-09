@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hot peper puh</title>
+<style>
+/* Pamata izkārtojums — šīs rindas nemaini */
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; }
+button, input { font: inherit; padding: 10px; margin: 4px; cursor: pointer; }
+img, audio { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* MAINI ŠEIT: skaņas bloku izskats */
+.skana {
+  background-color: #f8fafc;
+  border: 2px solid #cbd5e1;
+  padding: 16px;
+  margin: 16px 0;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+<h1>peper puh sounnds</h1>
+<p>klausies.</p>
+<div class="skana">
+  <h2>sound 1.</h2>
+  <p>Šo skaņu dzirdēsi, kad savāksi peper.</p>
+  <audio id="skanasEfekts" controls>
+    <source src="klikskis.wav" type="audio/wav">
+    Tava pārlūkprogramma neatbalsta audio atskaņošanu.
+  </audio>
+  <button id="atskanot" type="button">sound the sound.</button>
+  <p id="skanasStatuss" aria-live="polite"></p>
+</div>
+<!-- ŠEIT OTRAIS SKAŅAS BLOKS -->
+<script>
+const skanasEfekts = document.getElementById("skanasEfekts");
+const skanasStatuss = document.getElementById("skanasStatuss");
+
+document.getElementById("atskanot").addEventListener("click", () => {
+  skanasEfekts.currentTime = 0;
+  skanasEfekts.play()
+    .then(() => {
+      skanasStatuss.textContent = "Skaņa tiek atskaņota.";
+    })
+    .catch(() => {
+      skanasStatuss.textContent = "Skaņu neizdevās atskaņot. Pārbaudi, vai klikskis.wav ir pieejams.";
+    });
+});
+
+skanasEfekts.addEventListener("ended", () => {
+  skanasStatuss.textContent = "";
+});
+</script>
+</body>
+</html>
